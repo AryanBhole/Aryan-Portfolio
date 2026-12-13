@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aryan Bhole – Computer Engineering Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edf1f5; --surface:#ffffff; --ink:#13203a; --muted:#51607a; --line:#cbd5e1;
+  --accent:#0b7a75; --signal:#f2c230; --signal-ink:#13203a;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1626; --surface:#16213a; --ink:#e8eef8; --muted:#9db0cc; --line:#2a3a5c; --accent:#4fd1c5; --signal:#f2c230; --signal-ink:#13203a; color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0e1626; --surface:#16213a; --ink:#e8eef8; --muted:#9db0cc; --line:#2a3a5c; --accent:#4fd1c5; --signal:#f2c230; --signal-ink:#13203a; color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0}
+.brand{font:700 1.25rem "Bricolage Grotesque",sans-serif}
+nav a{margin-left:1.5rem;color:var(--muted);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--ink)}
+
+.hero{padding:3rem 0 2rem}
+.hero h1{font-size:clamp(2.4rem,7vw,5rem);font-weight:700;letter-spacing:-.02em;max-width:15ch}
+.hero p{max-width:38rem;color:var(--muted);font-size:1.2rem;margin:1.5rem 0 0}
+.trace{margin-top:2.5rem;width:100%;height:auto;display:block}
+.trace .grid path{stroke:var(--line);stroke-width:1}
+.trace .wave{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s ease-out .2s forwards}
+.trace .limit{stroke:var(--signal);stroke-width:2;stroke-dasharray:6 6}
+.trace .dot{fill:var(--signal);opacity:0;animation:pop .3s ease-out 2.6s forwards}
+.trace text{fill:var(--muted);font:500 12px "IBM Plex Sans",sans-serif}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.trace .wave{animation:none;stroke-dashoffset:0}.trace .dot{animation:none;opacity:1}html{scroll-behavior:auto}}
+
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:2rem}
+.proj{display:grid;grid-template-columns:12rem 1fr;gap:1.5rem 2.5rem;padding:2rem 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj .meta{color:var(--muted);font-size:.95rem}
+.proj h3{font-size:1.6rem;margin-bottom:.6rem}
+.proj p{margin:0 0 1rem;max-width:40rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.tags li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.15rem .8rem;font-size:.9rem}
+.proj.lead h3{font-size:2rem}
+.badge{display:inline-block;background:var(--signal);color:var(--signal-ink);font-weight:500;font-size:.85rem;padding:.1rem .7rem;border-radius:4px;margin-bottom:.6rem}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.about p{margin:0 0 1rem;max-width:34rem}
+.skills h3{font-size:1.1rem;margin:0 0 .6rem}
+.skills .tags{margin-bottom:1.5rem}
+
+.contact p{max-width:34rem;color:var(--muted)}
+.btn{display:inline-block;margin-top:1rem;background:var(--ink);color:var(--bg);padding:.8rem 1.6rem;border-radius:6px;font-weight:500;text-decoration:none}
+.btn:hover{background:var(--accent);color:#fff}
+footer{padding:2rem 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+@media (max-width:700px){
+  .proj,.about{grid-template-columns:1fr}
+  nav a{margin-left:1rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="brand">Aryan Bhole</span>
+    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main>
+  <div class="hero">
+    <h1>I build systems that sense, decide and alert.</h1>
+    <p>I’m a Computer Engineering student in Navi Mumbai. I build IoT devices, AI features and full-stack apps, from an Arduino load cell to a blockchain certificate system.</p>
+    <svg class="trace" viewBox="0 0 960 170" role="img" aria-label="A sensor reading rising until it crosses an alert limit">
+      <g class="grid"><path d="M0 40H960M0 85H960M0 130H960M160 0V170M320 0V170M480 0V170M640 0V170M800 0V170"/></g>
+      <line class="limit" x1="0" y1="45" x2="960" y2="45"/>
+      <text x="8" y="36">alert limit</text>
+      <path class="wave" d="M0 135 C40 128 60 142 100 132 S170 120 210 126 S280 138 320 120 S390 104 430 108 S500 98 540 88 S610 80 650 70 S720 52 760 46 S830 30 870 24 S930 20 960 18"/>
+      <circle class="dot" cx="765" cy="45" r="7"/>
+    </svg>
+  </div>
+
+  <section id="projects">
+    <div class="wrap" style="padding:0">
+      <h2>Projects</h2>
+
+      <article class="proj lead">
+        <div class="meta"><span class="badge">Current</span><br>Major Project I, Semester VII</div>
+        <div>
+          <h3>Smart CNC Monitoring and Predictive Maintenance</h3>
+          <p>An AI-based Industry 4.0 system that watches a machine’s condition and scores it for wear before it fails. It includes a live dashboard and a simulator for testing. I’m validating it on a small motor rig.</p>
+          <ul class="tags"><li>Flask</li><li>Machine learning</li><li>React</li><li>Simulator</li></ul>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="meta">Academic project<br>Feb to Apr 2026</div>
+        <div>
+          <h3>Secure Academic Certificate Verification</h3>
+          <p>A blockchain system for issuing tamper-proof certificates. Go chaincode manages each certificate’s lifecycle, anchors its SHA-256 hash, checks digital signatures and keeps an audit log. It generates PDFs from 6 institutional templates, each with a QR code and the blockchain transaction hash, and sends SMS or WhatsApp notifications through Twilio when a certificate is issued or revoked.</p>
+          <ul class="tags"><li>Hyperledger Fabric</li><li>Go</li><li>Node.js</li><li>React</li><li>Twilio</li></ul>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="meta">Student project</div>
+        <div>
+          <h3>MedGraph AI</h3>
+          <p>An NLP and knowledge-graph project for clinical reasoning. In the local demo, toggling a patient’s findings re-ranks the differential diagnosis.</p>
+          <ul class="tags"><li>NLP</li><li>Knowledge graph</li><li>Python web demo</li></ul>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="meta">Academic project<br>Sep to Nov 2025</div>
+        <div>
+          <h3>Emotion-Based Virtual Classroom</h3>
+          <p>An AI-based virtual classroom that reads students’ facial expressions to estimate their emotions and engagement, so online lessons can respond in real time. I worked on the frontend and backend integration and the real-time response handling.</p>
+          <ul class="tags"><li>Facial expression analysis</li><li>Emotion recognition</li><li>Full stack</li></ul>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="meta">Academic project<br>Feb to Apr 2025</div>
+        <div>
+          <h3>IoT Gas Cylinder Auto-Booking</h3>
+          <p>A monitor that weighs a gas cylinder with a 10 kg load cell and books a refill automatically when the gas level drops below a set threshold.</p>
+          <ul class="tags"><li>Arduino Uno</li><li>Load cell</li><li>Automated booking</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap" style="padding:0">
+      <h2>About</h2>
+      <div class="about">
+        <div>
+          <p>I’m studying Computer Engineering at Smt. Indira Gandhi College of Engineering, Navi Mumbai (2023 to 2027). My coursework includes Operating Systems, Database Management Systems and Object-Oriented Programming.</p>
+          <p>I like projects that touch real equipment: sensors on a bench, a model scoring live data, a dashboard someone can act on. I also completed a Full Stack Web Development certification on Udemy in 2025.</p>
+        </div>
+        <div class="skills">
+          <h3>Software</h3>
+          <ul class="tags"><li>Java</li><li>JavaScript</li><li>Python</li><li>Go</li><li>HTML/CSS</li><li>React</li><li>Node.js</li><li>Flask</li><li>MATLAB</li></ul>
+          <h3>AI</h3>
+          <ul class="tags"><li>Machine learning</li><li>NLP</li><li>Knowledge graphs</li><li>Computer vision</li></ul>
+          <h3>Hardware, data and tools</h3>
+          <ul class="tags"><li>Arduino Uno</li><li>Load cell sensors</li><li>Firebase</li><li>MySQL</li><li>Hyperledger Fabric</li><li>Git</li><li>VS Code</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap" style="padding:0">
+      <h2>Get in touch</h2>
+      <p>Looking for internships and project collaborations. Send me a message and I’ll reply.</p>
+      <a class="btn" href="mailto:aryanbhole01@gmail.com">Email Aryan</a> <a class="btn" style="margin-left:.5rem" href="https://www.linkedin.com/in/aryan-bhole-">LinkedIn</a>
+    </div>
+  </section>
+  </main>
+
+  <footer>© 2026 Aryan Bhole</footer>
+</div>
+</body>
+</html>
